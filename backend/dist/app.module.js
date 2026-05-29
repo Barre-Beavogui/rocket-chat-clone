@@ -15,6 +15,8 @@ const auth_module_1 = require("./auth/auth.module");
 const users_module_1 = require("./users/users.module");
 const prisma_module_1 = require("./prisma/prisma.module");
 const chat_module_1 = require("./chat/chat.module");
+const channels_module_1 = require("./channels/channels.module");
+const messages_module_1 = require("./messages/messages.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -26,6 +28,8 @@ exports.AppModule = AppModule = __decorate([
             users_module_1.UsersModule,
             prisma_module_1.PrismaModule,
             chat_module_1.ChatModule,
+            channels_module_1.ChannelsModule,
+            messages_module_1.MessagesModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],

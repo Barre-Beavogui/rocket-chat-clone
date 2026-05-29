@@ -17,13 +17,16 @@ const websockets_1 = require("@nestjs/websockets");
 const socket_io_1 = require("socket.io");
 const jwt_1 = require("@nestjs/jwt");
 const users_service_1 = require("../../users/users.service");
+const messages_service_1 = require("../../messages/messages.service");
 let ChatGateway = class ChatGateway {
     jwtService;
     usersService;
+    messagesService;
     server;
-    constructor(jwtService, usersService) {
+    constructor(jwtService, usersService, messagesService) {
         this.jwtService = jwtService;
         this.usersService = usersService;
+        this.messagesService = messagesService;
     }
     async handleConnection(client) {
         try {
@@ -63,19 +66,14 @@ let ChatGateway = class ChatGateway {
         client.leave(roomId);
         return { event: 'leftRoom', data: roomId };
     }
-    handleMessage(client, data) {
+    async handleMessage(client, data) {
         const user = client.data.user;
-        const message = {
-            id: Math.random().toString(36).substr(2, 9),
+        const message = await this.messagesService.create({
             content: data.content,
-            sender: {
-                id: user.id,
-                username: user.username,
-                avatar: user.avatar,
-            },
+            senderId: user.id,
             channelId: data.channelId,
-            createdAt: new Date(),
-        };
+            parentId: data.parentId,
+        });
         this.server.to(data.channelId).emit('newMessage', message);
         return message;
     }
@@ -116,7 +114,7 @@ __decorate([
     __param(1, (0, websockets_1.MessageBody)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [socket_io_1.Socket, Object]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:returntype", Promise)
 ], ChatGateway.prototype, "handleMessage", null);
 __decorate([
     (0, websockets_1.SubscribeMessage)('typing'),
@@ -133,6 +131,7 @@ exports.ChatGateway = ChatGateway = __decorate([
         },
     }),
     __metadata("design:paramtypes", [jwt_1.JwtService,
-        users_service_1.UsersService])
+        users_service_1.UsersService,
+        messages_service_1.MessagesService])
 ], ChatGateway);
 //# sourceMappingURL=chat.gateway.js.map

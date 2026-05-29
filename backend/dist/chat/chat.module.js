@@ -10,13 +10,14 @@ exports.ChatModule = void 0;
 const common_1 = require("@nestjs/common");
 const chat_gateway_1 = require("./chat/chat.gateway");
 const users_module_1 = require("../users/users.module");
+const messages_module_1 = require("../messages/messages.module");
 const jwt_1 = require("@nestjs/jwt");
 let ChatModule = class ChatModule {
 };
 exports.ChatModule = ChatModule;
 exports.ChatModule = ChatModule = __decorate([
     (0, common_1.Module)({
-        imports: [users_module_1.UsersModule, jwt_1.JwtModule],
+        imports: [users_module_1.UsersModule, messages_module_1.MessagesModule, jwt_1.JwtModule],
         providers: [chat_gateway_1.ChatGateway],
     })
 ], ChatModule);
